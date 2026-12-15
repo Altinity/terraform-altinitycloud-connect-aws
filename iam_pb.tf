@@ -17,9 +17,19 @@ data "aws_iam_policy_document" "permissions-boundary-policy" {
     sid = "SSM"
     actions = [
       "ssmmessages:*",
-      # aws:configurePackage (e.g. GuardDuty agent); no resource-level support, so the env tag condition can't match
+      # AmazonSSMManagedInstanceCore minus GetParameter(s): the env tag condition can't match these, and parameters must stay env-scoped
+      "ssm:DescribeAssociation",
+      "ssm:DescribeDocument",
+      "ssm:GetDeployablePatchSnapshotForInstance",
+      "ssm:GetDocument",
       "ssm:GetManifest",
+      "ssm:ListAssociations",
+      "ssm:ListInstanceAssociations",
+      "ssm:PutComplianceItems",
       "ssm:PutConfigurePackageResult",
+      "ssm:PutInventory",
+      "ssm:UpdateAssociationStatus",
+      "ssm:UpdateInstance*",
     ]
     resources = ["*"]
   }
